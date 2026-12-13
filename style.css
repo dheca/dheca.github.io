@@ -1,18 +1,19 @@
 /* One stylesheet for every page. Change the colours here to restyle the whole site. */
 :root {
-  --bg: #dbbf99;                  /* kraft paper */
-  --text: #000000;
-  --muted: #444444;               /* subtitle, dates */
-  --link: #0000ee;                /* classic link blue */
-  --visited: #551a8b;             /* classic visited purple */
-  --rule: rgba(0, 0, 0, 0.15);    /* section lines */
+  color-scheme: dark;                 /* dark scrollbars and form controls */
+  --text: #f3ead9;                    /* cream */
+  --muted: #c2b6a2;                   /* subtitle, dates */
+  --link: #8ab4f8;                    /* light blue */
+  --visited: #c58af9;                 /* lilac */
+  --rule: rgba(243, 234, 217, 0.2);   /* section lines */
+  --sheet: rgba(39, 29, 29, 0.85);     /* dark sheet; last number = opacity (1 = solid) */
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: #1c1c1c url("figs/bkg_star.png") center top repeat fixed;
   color: var(--text);
   font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
   font-size: 1.125rem;
@@ -20,9 +21,16 @@ body {
 }
 
 main {
-  max-width: 52rem;
-  margin: 0 auto;
-  padding: 3rem 1.25rem 4rem;
+  max-width: 65rem;
+  margin: 3rem auto;
+  padding: 3rem 2.5rem 4rem;
+  background: var(--sheet);
+  border-radius: 6px;
+}
+
+@media (max-width: 40rem) {   /* phones: full-width sheet, photo below the text */
+  main { margin: 0; border-radius: 0; padding: 2rem 1.25rem 3rem; }
+  .intro { flex-direction: column; align-items: flex-start; }
 }
 
 h1, h2 { line-height: 1.2; font-weight: 600; }
@@ -51,11 +59,11 @@ code { font-size: 0.9em; }
   gap: 1.5rem;
 }
 .photo {
-  width: 14rem;
-  height: 16rem;                 /* same as width: a square */
-  object-fit: cover;            /* crop the photo to fill the square */
-  object-position: center;  /* keep the upper part (the face) in the crop */
-  flex-shrink: 0;               /* never squash the photo on narrow screens */
+  width: 11rem;
+  height: 15rem;     
+  object-fit: cover;
+  object-position: center top;
+  flex-shrink: 0;
 }
 
 /* The index under the introduction */
