@@ -51,10 +51,10 @@ code { font-size: 0.9em; }
   gap: 1.5rem;
 }
 .photo {
-  width: 7rem;
-  height: 7rem;                 /* same as width: a square */
+  width: 14rem;
+  height: 16rem;                 /* same as width: a square */
   object-fit: cover;            /* crop the photo to fill the square */
-  object-position: center 25%;  /* keep the upper part (the face) in the crop */
+  object-position: center;  /* keep the upper part (the face) in the crop */
   flex-shrink: 0;               /* never squash the photo on narrow screens */
 }
 
