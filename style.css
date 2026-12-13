@@ -8,19 +8,6 @@
   --rule: rgba(0, 0, 0, 0.15);    /* section lines */
 }
 
-/* Dark version ("warm night"), used automatically when the visitor's system is in dark mode.
-   Delete this block to show the kraft version to everyone. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #261a11;
-    --text: #f3ead9;
-    --muted: #c2b6a2;
-    --link: #8ab4f8;
-    --visited: #c58af9;
-    --rule: rgba(243, 234, 217, 0.2);
-  }
-}
-
 * { box-sizing: border-box; }
 
 body {
