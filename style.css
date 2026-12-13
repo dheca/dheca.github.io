@@ -44,7 +44,19 @@ code { font-size: 0.9em; }
 .tagline, .meta, footer { color: var(--muted); }
 .tagline { margin-top: 0; }
 
-.photo { width: 7rem; height: 7rem; border-radius: 50%; object-fit: cover; }
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.photo {
+  width: 7rem;
+  height: 7rem;                 /* same as width: a square */
+  object-fit: cover;            /* crop the photo to fill the square */
+  object-position: center 25%;  /* keep the upper part (the face) in the crop */
+  flex-shrink: 0;               /* never squash the photo on narrow screens */
+}
 
 /* The index under the introduction */
 .index { padding-left: 1.2rem; }
