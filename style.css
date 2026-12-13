@@ -1,0 +1,85 @@
+/* One stylesheet for every page. Change the colours here to restyle the whole site. */
+:root {
+  --bg: #dbbf99;                  /* kraft paper */
+  --text: #000000;
+  --muted: #444444;               /* subtitle, dates */
+  --link: #0000ee;                /* classic link blue */
+  --visited: #551a8b;             /* classic visited purple */
+  --rule: rgba(0, 0, 0, 0.15);    /* section lines */
+}
+
+/* Dark version ("warm night"), used automatically when the visitor's system is in dark mode.
+   Delete this block to show the kraft version to everyone. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #261a11;
+    --text: #f3ead9;
+    --muted: #c2b6a2;
+    --link: #8ab4f8;
+    --visited: #c58af9;
+    --rule: rgba(243, 234, 217, 0.2);
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4rem;
+}
+
+h1, h2 { line-height: 1.2; font-weight: 600; }
+h1 { font-size: 2rem; margin: 0 0 0.25rem; }
+h2 {
+  font-size: 1.3rem;
+  margin: 2.5rem 0 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+a { color: var(--link); text-underline-offset: 0.15em; }
+a:visited { color: var(--visited); }
+a:hover { text-decoration-thickness: 2px; }
+
+img { max-width: 100%; height: auto; }
+code { font-size: 0.9em; }
+
+.tagline, .meta, footer { color: var(--muted); }
+.tagline { margin-top: 0; }
+
+.photo { width: 7rem; height: 7rem; border-radius: 50%; object-fit: cover; }
+
+/* The index under the introduction */
+.index { padding-left: 1.2rem; }
+.index li { margin: 0.15rem 0; }
+
+/* Lists of papers, talks and posts */
+.entries { list-style: none; padding: 0; }
+.entries li { margin-bottom: 1rem; }
+.entries .title { font-weight: 600; }
+.entries time {
+  display: inline-block;
+  min-width: 5rem;            /* keeps the dates in one column */
+  margin-right: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.back { font-size: 0.95rem; }
+
+footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.95rem;
+}
